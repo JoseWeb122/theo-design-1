@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-oat: #f3f0e7;
+  --color-ivory: #faf9f5;
+  --color-forest: #344b3d;
+  --color-leaf: #82947d;
+  --color-sage: #b7c2ae;
+  --color-taupe: #b8aa96;
+  --color-ink: #292c27;
+  --color-line: #dedcd1;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", Times, serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+  body {
+    margin: 0;
+    background-color: #f3f0e7;
+    color: #292c27;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    /* clip (not hidden) so `position: sticky` keeps working */
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #344b3d;
+    color: #f3f0e7;
+  }
+  :focus-visible {
+    outline: 1px solid #344b3d;
+    outline-offset: 3px;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* editorial furniture — in the components layer so Tailwind utilities  */
+/* (text sizes, tracking, leading) can still override them              */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+  }
+  .ul-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.5s var(--ease-cinematic);
+  }
+  .ul-link:hover,
+  .ul-link:focus-visible {
+    background-size: 100% 1px;
+  }
+  .no-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-bar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+}
+
+@layer components {
+  @media (min-width: 768px) {
+    .eyebrow {
+      font-size: 11px;
+    }
+  }
+}
+
+/* paper grain over the whole document */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
